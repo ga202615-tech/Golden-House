@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden House | Interiorismo de Lujo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark: #121212; /* Un negro un poco más profundo */
+            --charcoal: #1e1e1e;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--dark); 
+            color: var(--white); 
+            line-height: 1.7; 
+        }
+
+        /* Navegación Premium */
+        header {
+            position: fixed;
+            width: 100%;
+            background: rgba(18, 18, 18, 0.95); /* Fondo oscuro semi-transparente */
+            padding: 10px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+        }
+        .logo-container img { 
+            height: 70px; /* Ajustado para que se vea bien el logo */
+            width: auto;
+            display: block;
+        }
+        nav { display: flex; align-items: center; }
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 35px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        nav a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s;
+        }
+        nav a:hover { color: var(--gold); }
+        nav a:hover:after { width: 100%; }
+
+        /* Hero Section - Imagen de fondo de lujo */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            /* Imagen de fondo de un interior de lujo oscuro */
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto parallax */
+        }
+        .hero h1 { 
+            font-family: 'Cinzel', serif; 
+            font-size: 4.5rem; 
+            color: var(--gold); 
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            letter-spacing: 5px;
+        }
+        .hero p { font-size: 1.3rem; letter-spacing: 6px; text-transform: uppercase; font-weight: 300; }
+
+        /* Secciones Generales */
+        section { padding: 120px 10%; }
+        .section-title {
+            font-family: 'Cinzel', serif;
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 60px;
+            position: relative;
+            text-transform: uppercase;
+        }
+        .section-title::after {
+            content: '✦';
+            display: block;
+            font-size: 1.5rem;
+            color: var(--gold);
+            margin: 20px auto;
+        }
+
+        /* Servicios & Galería Grilla */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+        .service-card {
+            background: var(--charcoal);
+            padding: 45px 30px;
+            border: 1px solid #333;
+            transition: all 0.4s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .service-card h3 { color: var(--gold); margin-bottom: 20px; font-family: 'Cinzel', serif; font-size: 1.4rem; }
+        .service-card p { color: #ccc; font-size: 0.95rem; }
+
+        /* Galería Visual */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 80px;
+        }
+        .gallery-item {
+            height: 350px;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid var(--charcoal);
+            cursor: pointer;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s, filter 0.6s; filter: brightness(0.8) grayscale(20%); }
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1.1) grayscale(0%); }
+        .gallery-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-label {
+            color: var(--gold);
+            font-family: 'Cinzel', serif;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            border: 2px solid var(--gold);
+            padding: 10px 25px;
+            background: rgba(0,0,0,0.8);
+        }
+
+        /* Empresa y Filosofía */
+        .about-container {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            background-color: var(--charcoal);
+            padding: 60px;
+            border-left: 5px solid var(--gold);
+        }
+        .about-text { flex: 2; }
+        .about-stats { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+        .stat-box { background: var(--dark); padding: 20px; text-align: center; border: 1px solid #444; }
+        .stat-number { display: block; font-family: 'Cinzel'; color: var(--gold); font-size: 1.5rem; }
+        .stat-label { font-size: 0.8rem; text-transform: uppercase; color: #aaa; }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 60px;
+        }
+        .phil-box { 
+            border: 1px solid #333; 
+            padding: 40px; 
+            background: var(--charcoal);
+            position: relative;
+        }
+        .phil-box::before { content: '✦'; position: absolute; top: -15px; left: 50%; transform: translateX(-50%); color: var(--gold); background: var(--dark); padding: 0 10px; font-size: 1.2rem;}
+        .phil-box h3 { color: var(--gold); margin-bottom: 20px; font-family: 'Cinzel', serif; text-align: center; }
+
+        .valores-container {
+            margin-top: 60px;
+            border: 2px solid var(--gold);
+            padding: 50px;
+            background: rgba(212, 175, 55, 0.05); /* Fondo dorado muy sutil */
+        }
+        .valores-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            list-style: none;
+        }
+        .valores-list li {
+            display: flex;
+            align-items: center;
+            color: #ddd;
+        }
+        .valores-list li::before {
+            content: '✓';
+            color: var(--gold);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Contacto */
+        .contact-section { background-color: #0a0a0a; }
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 80px;
+        }
+        .contact-info h3 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 30px; font-size: 1.8rem;}
+        .contact-item { display: flex; align-items: center; margin-bottom: 25px; }
+        .contact-icon { font-size: 1.5rem; color: var(--gold); margin-right: 20px; width: 30px; text-align: center;}
+        .contact-link { color: var(--white); text-decoration: none; font-size: 1.1rem; transition: 0.3s; }
+        .contact-link:hover { color: var(--gold); }
+        .contact-brand {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            text-align: right;
+            border-left: 2px solid #333;
+            padding-left: 40px;
+        }
+        .contact-brand h2 { font-family: 'Cinzel'; color: var(--gold); font-size: 3rem; line-height: 1;}
+        .contact-brand p { letter-spacing: 3px; text-transform: uppercase; color: #888; margin-top: 10px;}
+
+        footer {
+            background: #000;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            color: #888;
+        }
+        footer span { color: var(--gold); }
+
+        @media (max-width: 900px) {
+            header { padding: 10px 20px; }
+            nav { display: none; } /* Menú móvil simple por ahora */
+            .hero h1 { font-size: 3rem; }
+            .about-container, .philosophy-grid, .contact-container, .valores-list, .gallery { grid-template-columns: 1fr; flex-direction: column; }
+            .contact-brand { align-items: center; text-align: center; border-left: none; border-top: 2px solid #333; padding-top: 40px; padding-left: 0;}
+            .about-stats { width: 100%; flex-direction: row; justify-content: space-between;}
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-container">
+            <img src="data:image/png;base64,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" alt="Golden House Logo">
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#empresa">Empresa</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <h1>GOLDEN HOUSE</h1>
+        <p>Arte & Elegancia en cada espacio</p>
+    </section>
+
+    <section id="servicios">
+        <h2 class="section-title">Servicios Exclusivos</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Visualización 3D</h3>
+                <p>Renderizado fotorrealista para previsualizar su sueño con todo detalle antes de construirlo.</p>
+            </div>
+            <div class="service-card">
+                <h3>Recorrido Virtual</h3>
+                <p>Experiencias inmersivas para caminar por sus futuros proyectos desde cualquier lugar del mundo.</p>
+            </div>
+            <div class="service-card">
+                <h3>Minimalismo</h3>
+                <p>Pureza de líneas y funcionalidad extrema para un estilo de vida sofisticado y libre de ruido.</p>
+            </div>
+            <div class="service-card">
+                <h3>Vintage Luxe</h3>
+                <p>Fusión maestra de piezas con historia y acabados modernos de alta gama para un carácter único.</p>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="Visualización 3D">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Proyectos 3D</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Recorrido Virtual">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Recorridos Virtuales</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80" alt="Diseño Minimalista">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Línea Minimalista</span>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?auto=format&fit=crop&w=800&q=80" alt="Decoración Vintage">
+                <div class="gallery-overlay">
+                    <span class="gallery-label">Decoración Vintage</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="empresa" style="background-color: #151515;">
+        <h2 class="section-title">Nuestra Trayectoria</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <p style="font-size: 1.3rem; margin-bottom: 30px; color: var(--gold);">"Transformamos espacios ordinarios en lugares extraordinarios."</p>
+                <p style="margin-bottom: 20px;">Fundada el <strong>1 de septiembre de 2025</strong>, Golden House S.L. se posiciona como una Sociedad Limitada líder en el sector del interiorismo de lujo. Nuestra actividad abarca desde la prestación de servicios de decoración y diseño de interiores en viviendas, locales y oficinas, hasta la realización de proyectos integrales de reforma y consultoría en tendencias.</p>
+            </div>
+            <div class="about-stats">
+                <div class="stat-box">
+                    <span class="stat-number">105.000 €</span>
+                    <span class="stat-label">Patrimonio Inicial</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">SL</span>
+                    <span class="stat-label">Forma Jurídica</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">B12345678</span>
+                    <span class="stat-label">NIF</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding-top: 60px;">
+        <div class="philosophy-grid">
+            <div class="phil-box">
+                <h3>Misión</h3>
+                <p>Buscamos ofrecer experiencias exclusivas fusionando arte y elegancia para crear espacios que reflejen el estilo de vida sofisticado de nuestros clientes. Diseñamos basándonos en las emociones de quienes habitarán el espacio.</p>
+            </div>
+            <div class="phil-box">
+                <h3>Visión</h3>
+                <p>Ser reconocidos globalmente por diseños que no solo se ven bonitos, sino que se sienten bien y conectan profundamente con las personas.</p>
+            </div>
+        </div>
+        
+        <div class="valores-container">
+            <h3 style="color: var(--gold); font-family: 'Cinzel'; margin-bottom: 30px; text-align: center; font-size: 2rem;">Valores Fundamentales</h3>
+            <ul class="valores-list">
+                <li>Diseños únicos para cada cliente.</li>
+                <li>Respeto absoluto a la privacidad.</li>
+                <li>Escucha activa para entender lo que realmente quieren.</li>
+                <li>Bienestar de las personas por encima de la estética.</li>
+                <li>Cuidamos el color, la luz y los materiales para crear ambientes.</li>
+                <li>Nos esforzamos en que todo se vea perfecto.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section">
+        <h2 class="section-title">Hablemos de su proyecto</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Datos de Contacto</h3>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <a href="tel:900600602" class="contact-link">900 600 602</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <a href="mailto:info@goldenhouse.es" class="contact-link">info@goldenhouse.es</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📷</div>
+                    <a href="https://instagram.com/___goldenhouse" target="_blank" class="contact-link">@___goldenhouse</a>
+                </div>
+                
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <span style="font-size: 1.1rem; color: #ccc;">Calle de Nuestra Señora. de Araceli, 10</span>
+                </div>
+            </div>
+
+            <div class="contact-brand">
+                <h2>GOLDEN HOUSE S.L.</h2>
+                <p>Expertos en Interiorismo & Reformas</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span>Golden House S.L.</span> Todos los derechos reservados. | NIF: B12345678</p>
+    </footer>
+
+</body>
+</html>
